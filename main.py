@@ -1,1 +1,93 @@
+# ==============================================================================
+# PROJEKT: Matemaatilise seaduspärasuse uurimine Hanoi tornide näitel
+# ==============================================================================
 
+# --- Osa 1: Sergei (Симуляция пирамидки и проверка индукции) ---
+
+def kysi_ketaste_arv():
+    """Функция 1: Спрашивает у пользователя количество дисков (от 3 до 7)."""
+    print("Исследование математической индукции на примере детской пирамидки")
+    while True:
+        vastus = input("Введите количество дисков (рекомендуется 5): ")
+        if vastus.isdigit():
+            n = int(vastus)
+            if 3 <= n <= 7:
+                return n
+            else:
+                print("Ошибка: введите число от 3 до 7.")
+        else:
+            print("Ошибка: нужно ввести именно целое число.")
+
+
+def lahenda_torn(n):
+    """Функция 2: Пошагово перекладывает диски с помощью цикла."""
+    algus_punkt = "A"
+    sihtpunkt = "C"
+    vahepunkt = "B"
+
+    # Создаем три колышка пирамидки (torni_pulgad)
+    pulgad = {
+        algus_punkt: [],
+        vahepunkt: [],
+        sihtpunkt: []
+    }
+    
+    # Надеваем диски на первый колышек (от самого большого к маленькому)
+        for ketas in range(n, 0, -1):
+        pulgad[algus_punkt].append(ketas)
+
+    # Определяем порядок колышков для цикла - проверка на чётность
+    # Если дисков нечётное количество, то первый ходмаленького диска нужно делать на sihtpunkt 
+    # Иначе башня соберётся не на том шпиле
+    if n % 2 != 0:
+        jarjekord = [algus_punkt, sihtpunkt, vahepunkt]
+    else:
+        jarjekord = [algus_punkt, vahepunkt, sihtpunkt]
+
+    kokku_samme = 2**n - 1
+    keskmine_samm = 2**(n - 1)  # Момент, когда двигаем самый большой диск
+
+    # Счетчики шагов для трех этапов (для проверки индукции)
+    sammud_alguses = 0
+    sammud_keskel = 0
+    sammud_lopus = 0
+
+    print("\n--- Начинаем перекладывать диски ---")
+
+    # Главный цикл по всем шагам
+    for samm in range(1, kokku_samme + 1):
+        # Выбираем два колышка для текущего хода
+        if samm % 3 == 1:
+            kust, kuhu = jarjekord[0], jarjekord[1]
+        elif samm % 3 == 2:
+            kust, kuhu = jarjekord[0], jarjekord[2]
+        else:
+            kust, kuhu = jarjekord[1], jarjekord[2]
+
+        # Проверяем правило: нельзя класть большой диск на маленький
+        if len(pulgad[kust]) == 0:
+            kust, kuhu = kuhu, kust
+        elif len(pulgad[kuhu]) > 0 and pulgad[kust][-1] > pulgad[kuhu][-1]:
+            kust, kuhu = kuhu, kust
+
+        # Перекладываем диск
+        ketas = pulgad[kust].pop()
+        pulgad[kuhu].append(ketas)
+
+        # Считаем, к какому этапу относится этот ход
+        if samm < keskmine_samm:
+            sammud_alguses = sammud_alguses + 1
+            etapp = "Этап 1 (до середины)"
+        elif samm == keskmine_samm:
+            sammud_keskel = sammud_keskel + 1
+            etapp = "Этап 2 (главный диск)"
+        else:
+            sammud_lopus = sammud_lopus + 1
+            etapp = "Этап 3 (после середины)"
+
+        print(f"Шаг {samm} [{etapp}]: Диск {ketas} с {kust} на {kuhu}")
+
+    return sammud_alguses, sammud_keskel, sammud_lopus, kokku_samme
+
+
+# --- Osa 2: German (Анализ функции и экспоненциального роста) ---
