@@ -25,7 +25,7 @@ def lahenda_torn(n):
     sihtpunkt = "C"
     vahepunkt = "B"
 
-    # Создаем три колышка пирамидки (torni_pulgad)
+    # Создаем словарь dict - три колышка пирамидки (torni_pulgad) и список list - это стопка дисков пирамидки
     pulgad = {
         algus_punkt: [],
         vahepunkt: [],
@@ -37,8 +37,10 @@ def lahenda_torn(n):
         pulgad[algus_punkt].append(ketas)
 
     # Определяем порядок колышков для цикла - проверка на чётность
-    # Если дисков нечётное количество, то первый ходмаленького диска нужно делать на sihtpunkt 
+    # Если дисков нечётное количество, то первый ход маленького диска нужно делать на sihtpunkt 
     # Иначе башня соберётся не на том шпиле
+    # Здесь строгое математическое свойство: если чередовать разрешенные ходы между 
+    # тремя парами колышков строго по кругу, то башня гарантированно соберется сама собой без ошибок
     if n % 2 != 0:
         jarjekord = [algus_punkt, sihtpunkt, vahepunkt]
     else:
@@ -70,7 +72,7 @@ def lahenda_torn(n):
         elif len(pulgad[kuhu]) > 0 and pulgad[kust][-1] > pulgad[kuhu][-1]:
             kust, kuhu = kuhu, kust
 
-        # Перекладываем диск
+        # Перекладываем диск - добавить диски сверху командой .append() и снять самый верхний диск командой .pop()
         ketas = pulgad[kust].pop()
         pulgad[kuhu].append(ketas)
 
