@@ -1,7 +1,7 @@
 # Hanoi tornid
 Matemaatilise seaduspärasuse uurimine Hanoi tornide näitel
 
-Projekti kirjeldus:
+## Projekti kirjeldus:
 Projekti eesmärk on uurida matemaatilist seaduspärasust Hanoi tornide ülesande näitel ning demonstreerida ketaste arvu suurenemise mõju vajalike käikude arvule.
 
 Projekti käigus luuakse Pythonis interaktiivne konsooliprogramm, mis arvutab ketaste ümbertõstmiseks vajalike käikude minimaalse arvu ja võrdleb saadud tulemusi matemaatilise valemiga.
@@ -10,11 +10,15 @@ Projekti käigus luuakse Pythonis interaktiivne konsooliprogramm, mis arvutab ke
 
 Uuritav seaduspärasus:
 
-M(n) = 2 × M(n−1) + 1
+$$
+\mathbf{M(n) = 2M(n-1) + 1}
+$$
 
 Teoreetiline valem:
 
-M(n) = 2ⁿ − 1
+$$
+\mathbf{M(n) = 2^n - 1}
+$$
 
 Iga uue ketta lisamisel kahekordistub eelnev käikude arv ning lisandub üks täiendav käik.
 
@@ -27,17 +31,17 @@ Iga uue ketta lisamisel kahekordistub eelnev käikude arv ning lisandub üks tä
 
 ## Projekti eesmärgid
 
-Arvutada vajalike käikude arv Pythonis.
-Kasutada programmi loomisel tsükleid ja kasutaja loodud funktsioone.
-Võrrelda arvutatud tulemusi teoreetilise valemiga.
-Esitada tulemused tabelina ja võimalusel graafiliselt.
-Põhjendada matemaatilise induktsiooni abil seaduspärasuse kehtivust kõigi naturaalarvude korral.
+- Arvutada vajalike käikude arv Pythonis.
+- Kasutada programmi loomisel tsükleid ja kasutaja loodud funktsioone.
+- Võrrelda arvutatud tulemusi teoreetilise valemiga.
+- Esitada tulemused tabelina ja võimalusel graafiliselt.
+- Põhjendada matemaatilise induktsiooni abil seaduspärasuse kehtivust kõigi naturaalarvude korral.
 
 ## Kasutatavad tehnoloogiad
 
-Python
-Git
-GitHub
+- Python
+- Git
+- GitHub
 
 Näidis: 
 Ketaste arv: 1, 2, 3, 4, 5
