@@ -139,11 +139,42 @@ def kuva_tabel():
     print("и увеличивается еще на один ход.")
 
 
+def leia_ketaste_arv():
+    print("\n--- Расчет количества дисков по лимиту ходов ---")
+
+    while True:
+        vastus = input("Введите максимальное количество ходов (1-1000000): ")
+        if vastus.isascii() and vastus.isdigit() and len(vastus) <= 7:
+            piir = int(vastus)
+            if 1 <= piir <= 1000000:
+                break
+        print("Введите целое число от 1 до 1000000.")
+
+    n = 0
+    sammud = 0
+    jargmine = 2 * sammud + 1
+
+    while jargmine <= piir:
+        n = n + 1
+        sammud = jargmine
+        jargmine = 2 * sammud + 1
+
+    jaak = piir - sammud
+    puudu = jargmine - piir
+
+    print("Максимальное количество дисков:", n)
+    print("Необходимое количество ходов:", sammud)
+    print("Оставшиеся ходы:", jaak)
+    print("Для", n + 1, "дисков нужно ходов:", jargmine)
+    print("Для следующего диска не хватает ходов:", puudu)
+
+
 def main():
     n = kysi_ketaste_arv()
     algus, kesk, lopp, kokku = lahenda_torn(n)
     kontrolli_induktsiooni(n, algus, kesk, lopp, kokku)
     kuva_tabel()
+    leia_ketaste_arv()
 
 
 if __name__ == "__main__":
