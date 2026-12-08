@@ -33,7 +33,7 @@ def lahenda_torn(n):
     }
     
     # Надеваем диски на первый колышек (от самого большого к маленькому)
-        for ketas in range(n, 0, -1):
+    for ketas in range(n, 0, -1):
         pulgad[algus_punkt].append(ketas)
 
     # Определяем порядок колышков для цикла - проверка на чётность
