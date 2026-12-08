@@ -93,3 +93,58 @@ def lahenda_torn(n):
 
 
 # --- Osa 2: German (Анализ функции и экспоненциального роста) ---
+
+def kontrolli_induktsiooni(n, algus, kesk, lopp, kokku):
+    # Считаем количество ходов для n-1 дисков
+    eelmine = 0
+    for i in range(n - 1):
+        eelmine = 2 * eelmine + 1
+
+    valem = 2**n - 1
+    tulemus = algus + kesk + lopp
+
+    print("\n--- Проверка математической закономерности ---")
+    print("Количество дисков:", n)
+    print("Первый этап:", algus)
+    print("Второй этап:", kesk)
+    print("Третий этап:", lopp)
+    print("Ходов для n-1 дисков:", eelmine)
+    print("Всего ходов:", tulemus)
+    print("По формуле:", valem)
+
+    if algus == eelmine and kesk == 1 and lopp == eelmine:
+        print("Количество ходов на этапах совпадает с расчетом.")
+    else:
+        print("Количество ходов на этапах не совпадает.")
+
+    if tulemus == valem and tulemus == kokku:
+        print("Общее количество ходов совпадает с формулой.")
+    else:
+        print("Результаты не совпадают.")
+
+
+def kuva_tabel():
+    # Считаем количество ходов для разного количества дисков
+    sammud = 0
+
+    print("\n--- Таблица роста количества ходов ---")
+    print("Диски | Расчет | Формула")
+
+    for n in range(1, 8):
+        sammud = 2 * sammud + 1
+        valem = 2**n - 1
+        print(n, "    |", sammud, "     |", valem)
+
+    print("\nПри добавлении диска число ходов удваивается")
+    print("и увеличивается еще на один ход.")
+
+
+def main():
+    n = kysi_ketaste_arv()
+    algus, kesk, lopp, kokku = lahenda_torn(n)
+    kontrolli_induktsiooni(n, algus, kesk, lopp, kokku)
+    kuva_tabel()
+
+
+if __name__ == "__main__":
+    main()
