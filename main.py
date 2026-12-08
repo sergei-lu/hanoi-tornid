@@ -9,7 +9,7 @@ def kysi_ketaste_arv():
     print("Исследование математической индукции на примере детской пирамидки")
     while True:
         vastus = input("Введите количество дисков (рекомендуется 5): ")
-        if vastus.isdigit():
+        if vastus.isascii() and vastus.isdigit() and len(vastus) <= 7:
             n = int(vastus)
             if 3 <= n <= 7:
                 return n
@@ -89,8 +89,12 @@ def lahenda_torn(n):
 
         print(f"Шаг {samm} [{etapp}]: Диск {ketas} с {kust} на {kuhu}")
 
-    return sammud_alguses, sammud_keskel, sammud_lopus, kokku_samme
+    if len(pulgad[sihtpunkt]) == n:
+        print("\nВсе диски успешно перемещены.")
+    else:
+        print("\nОшибка: башня не собрана.")
 
+    return sammud_alguses, sammud_keskel, sammud_lopus, kokku_samme
 
 # --- Osa 2: German (Анализ функции и экспоненциального роста) ---
 
